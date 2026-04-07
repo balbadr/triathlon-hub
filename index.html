@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badr Tri Hub 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1117;color:#e8eaf0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px}
+input[type=radio],input[type=checkbox]{display:none}
+#t1:checked~.app .nav label[for=t1],#t2:checked~.app .nav label[for=t2],#t3:checked~.app .nav label[for=t3],#t4:checked~.app .nav label[for=t4]{color:#4f8ef7;border-bottom:2px solid #4f8ef7}
+#t1:checked~.app #pg1,#t2:checked~.app #pg2,#t3:checked~.app #pg3,#t4:checked~.app #pg4{display:block}
+.pg{display:none;padding:12px;max-width:900px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:99;background:#1a1d27;border-bottom:1px solid #2d3250;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.nav-brand{font-size:13px;font-weight:800;color:#4f8ef7;padding:12px 0}.nav-brand span{color:#6b7399;font-size:10px;font-weight:400}
+.nav-labels{display:flex}
+.nav label{padding:10px 8px;font-size:11px;font-weight:700;color:#9ba3c0;border-bottom:2px solid transparent;cursor:pointer}
+.ac-cb:checked~.ac-body-day{display:block}.ac-body-day{display:none}
+.ac-cb:checked~.eb{display:block}.eb{display:none}
+.ac-cb:checked~label .arr,.ac-cb:checked+label .arr{transform:rotate(180deg)}
+label.ac-head{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;-webkit-tap-highlight-color:rgba(79,142,247,.15)}
+.arr{font-size:10px;color:#6b7399;transition:transform .2s;display:inline-block;margin-left:4px;flex-shrink:0}
+#gA:checked~.gp .gtab[for=gA],#gB:checked~.gp .gtab[for=gB],#gC:checked~.gp .gtab[for=gC]{background:#f74f7e;border-color:#f74f7e;color:#fff}
+#gA:checked~.gp #gsA,#gB:checked~.gp #gsB,#gC:checked~.gp #gsC{display:block}
+.gs{display:none;width:100%}.gtabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.gtab{background:#1a1d27;border:1px solid #2d3250;border-radius:16px;padding:6px 12px;font-size:11px;font-weight:600;color:#9ba3c0;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px}
+.wk-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6b7399;margin-bottom:5px}
+label.wkb{background:#1a1d27;border:1px solid #2d3250;border-radius:7px;padding:5px 2px;text-align:center;cursor:pointer;display:block}
+label.wkb .wn{font-size:11px;font-weight:800}.label.wkb .wd{font-size:8px;color:#6b7399}
+.dot{width:4px;height:4px;border-radius:50%;margin:2px auto 0}.wk-panel{display:none;margin-bottom:12px}
+.race-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rbox{background:#1a1d27;border:1px solid #2d3250;border-radius:10px;padding:12px;text-align:center}
+.rl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6b7399;margin-bottom:3px}
+.rd{font-size:26px;font-weight:900;line-height:1}.rs{font-size:10px;color:#9ba3c0;margin-top:2px}.rt{font-size:9px;font-weight:700;color:#4ff79a;margin-top:4px}
+.ctl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.cb{background:#1a1d27;border:1px solid #2d3250;border-radius:8px;padding:8px;text-align:center}
+.cv{font-size:17px;font-weight:900}.cl{font-size:8px;text-transform:uppercase;color:#6b7399;font-weight:600;margin-top:2px}
+.ptag{display:inline-flex;align-items:center;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+.build{background:rgba(79,247,154,.1);color:#4ff79a;border:1px solid rgba(79,247,154,.25)}
+.taper{background:rgba(247,145,79,.1);color:#f7914f;border:1px solid rgba(247,145,79,.25)}
+.recovery{background:rgba(79,142,247,.1);color:#4f8ef7;border:1px solid rgba(79,142,247,.25)}
+.race-tag{background:rgba(247,79,126,.12);color:#f74f7e;border:1px solid rgba(247,79,126,.3)}
+.wstats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
+.ws{background:#222638;border-radius:7px;padding:6px 3px;text-align:center}
+.wv{font-size:12px;font-weight:800}.wl{font-size:8px;text-transform:uppercase;color:#6b7399;font-weight:600;margin-top:1px}
+.lbar{background:#1a1d27;border:1px solid #2d3250;border-radius:7px;padding:7px 12px;margin-bottom:8px;display:flex;gap:14px;flex-wrap:wrap}
+.li{display:flex;flex-direction:column;gap:1px}.ll{font-size:8px;text-transform:uppercase;color:#6b7399;font-weight:600}.lv{font-size:13px;font-weight:700}
+.al{border-radius:7px;padding:7px 10px;font-size:11px;line-height:1.5;margin-bottom:7px}
+.al.w{background:rgba(247,145,79,.1);border:1px solid rgba(247,145,79,.25);color:#f7914f}
+.al.i{background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);color:#4f8ef7}
+.al.c{background:rgba(247,79,126,.1);border:1px solid rgba(247,79,126,.25);color:#f74f7e}
+.al.g{background:rgba(79,247,154,.1);border:1px solid rgba(79,247,154,.2);color:#4ff79a}
+.dr{background:#1a1d27;border:1px solid #2d3250;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.dn{font-size:13px;font-weight:700}.dtags{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.tg{font-size:8px;font-weight:700;padding:2px 5px;border-radius:3px;text-transform:uppercase}
+.tg.swim{background:rgba(79,142,247,.2);color:#4f8ef7}.tg.bike{background:rgba(247,145,79,.2);color:#f7914f}
+.tg.run{background:rgba(79,247,154,.2);color:#4ff79a}.tg.str{background:rgba(247,79,126,.2);color:#f74f7e}
+.tg.mob{background:rgba(192,122,247,.2);color:#c07af7}.tg.rest{background:rgba(155,163,192,.1);color:#6b7399}
+.tg.race{background:rgba(247,79,126,.25);color:#f74f7e}
+.sb{margin-bottom:10px}.sb:last-child{margin-bottom:0}
+.sl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sl.swim{color:#4f8ef7}.sl.bike{color:#f7914f}.sl.run{color:#4ff79a}.sl.str{color:#f74f7e}.sl.mob{color:#c07af7}.sl.rest{color:#6b7399}
+.sd{font-size:11px;line-height:1.8;white-space:pre-wrap;background:#222638;border-radius:7px;padding:9px 10px}
+.ec{background:#1a1d27;border:1px solid #2d3250;border-radius:10px;overflow:hidden;margin-bottom:7px}
+.en{font-size:13px;font-weight:700}.em{font-size:10px;color:#9ba3c0;margin-top:1px}
+.mtag{font-size:8px;padding:2px 4px;border-radius:3px;background:rgba(192,122,247,.15);color:#c07af7;margin:1px 2px}
+.cue{background:rgba(79,142,247,.08);border-left:3px solid #4f8ef7;border-radius:0 5px 5px 0;padding:7px 9px;font-size:11px;color:#e8eaf0;line-height:1.5;margin-top:7px}
+.mr{background:#1a1d27;border:1px solid #2d3250;border-radius:10px;padding:12px;margin-bottom:10px}
+.mt{font-size:12px;font-weight:700;color:#c07af7;margin-bottom:8px}
+.mi{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #2d3250}.mi:last-child{border-bottom:none}
+.mn{font-size:12px;font-weight:800;color:#c07af7;min-width:18px;padding-top:1px}
+.minfo h4{font-size:11px;font-weight:600;margin-bottom:1px}.minfo p{font-size:10px;color:#9ba3c0;line-height:1.4}
+.mdur{font-size:9px;color:#4ff79a;font-weight:700;background:rgba(79,247,154,.1);padding:2px 5px;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.pz{border-radius:8px;padding:10px 12px;margin-bottom:8px;border-left:4px solid;background:#1a1d27}
+.pzh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pzn{font-size:12px;font-weight:700}.pzp{font-size:16px;font-weight:900}
+.pzd{font-size:10px;color:#9ba3c0;line-height:1.5}
+.sh{font-size:9px;font-weight:700;color:#6b7399;text-transform:uppercase;letter-spacing:.7px;margin:12px 0 6px}
+.card{background:#1a1d27;border:1px solid #2d3250;border-radius:10px;padding:12px;margin-bottom:8px}
+.ct{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cd{width:6px;height:6px;border-radius:50%;flex-shrink:0}.ctext{font-size:11px;line-height:1.9}
+.gp{width:100%}
+
+.vlink{display:inline-flex;align-items:center;gap:5px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.3);color:#ff4444;border-radius:5px;padding:4px 9px;font-size:10px;font-weight:700;text-decoration:none;margin-top:6px}
+.vlink:before{content:'▶';font-size:9px}
+.vlink:hover{background:rgba(255,0,0,.22)}
+</style>
+</head>
+<body>
+<style>
+#w1:checked~.app #pg1 #wk1{display:block}
+#w1:checked~.app #pg1 label.wkb[for='w1']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w2:checked~.app #pg1 #wk2{display:block}
+#w2:checked~.app #pg1 label.wkb[for='w2']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w3:checked~.app #pg1 #wk3{display:block}
+#w3:checked~.app #pg1 label.wkb[for='w3']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w4:checked~.app #pg1 #wk4{display:block}
+#w4:checked~.app #pg1 label.wkb[for='w4']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w5:checked~.app #pg1 #wk5{display:block}
+#w5:checked~.app #pg1 label.wkb[for='w5']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w6:checked~.app #pg1 #wk6{display:block}
+#w6:checked~.app #pg1 label.wkb[for='w6']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w7:checked~.app #pg1 #wk7{display:block}
+#w7:checked~.app #pg1 label.wkb[for='w7']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w8:checked~.app #pg1 #wk8{display:block}
+#w8:checked~.app #pg1 label.wkb[for='w8']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w9:checked~.app #pg1 #wk9{display:block}
+#w9:checked~.app #pg1 label.wkb[for='w9']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w10:checked~.app #pg1 #wk10{display:block}
+#w10:checked~.app #pg1 label.wkb[for='w10']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w11:checked~.app #pg1 #wk11{display:block}
+#w11:checked~.app #pg1 label.wkb[for='w11']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w12:checked~.app #pg1 #wk12{display:block}
+#w12:checked~.app #pg1 label.wkb[for='w12']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w13:checked~.app #pg1 #wk13{display:block}
+#w13:checked~.app #pg1 label.wkb[for='w13']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+#w14:checked~.app #pg1 #wk14{display:block}
+#w14:checked~.app #pg1 label.wkb[for='w14']{background:#4f8ef7 !important;border-color:#4f8ef7;color:#fff}
+</style>
+<input type="radio" name="tabs" id="t1" checked>
+<input type="radio" name="tabs" id="t2">
+<input type="radio" name="tabs" id="t3">
+<input type="radio" name="tabs" id="t4">
+<input type="radio" name="wk" id="w1" checked>
+<input type="radio" name="wk" id="w2">
+<input type="radio" name="wk" id="w3">
+<input type="radio" name="wk" id="w4">
+<input type="radio" name="wk" id="w5">
+<input type="radio" name="wk" id="w6">
+<input type="radio" name="wk" id="w7">
+<input type="radio" name="wk" id="w8">
+<input type="radio" name="wk" id="w9">
+<input type="radio" name="wk" id="w10">
+<input type="radio" name="wk" id="w11">
+<input type="radio" name="wk" id="w12">
+<input type="radio" name="wk" id="w13">
+<input type="radio" name="wk" id="w14">
+<div class="app">
+<nav class="nav">
+  <div class="nav-brand">BADR TRI <span>HUB 2026</span></div>
+  <div class="nav-labels">
+    <label for="t1">Schedule</label>
+    <label for="t2">Gym</label>
+    <label for="t3">Mobility</label>
+    <label for="t4">Paces</label>
+  </div>
+</nav>
+<div id="pg1" class="pg">
+<div class="race-row">
+  <div class="rbox" style="border-color:rgba(79,142,247,.5)">
+    <div class="rl">St. Polten 70.3</div>
+    <div class="rd" style="color:#4f8ef7">55 days</div>
+    <div class="rs">May 30, 2026</div>
+    <div class="rt">Swim 2:15 | Bike 167-177W | Run 5:10-5:28/km</div>
+  </div>
+  <div class="rbox" style="border-color:rgba(247,145,79,.5)">
+    <div class="rl">Challenge Roth</div>
+    <div class="rd" style="color:#f7914f">90 days</div>
+    <div class="rs">July 5, 2026</div>
+    <div class="rt">Swim 2:18 | Bike 160-170W | Run 6:00-6:20/km</div>
+  </div>
+</div>
+<div class="ctl-row">
+  <div class="cb"><div class="cv" style="color:#4ff79a">98.7</div><div class="cl">CTL</div></div>
+  <div class="cb"><div class="cv" style="color:#f74f7e">114.5</div><div class="cl">ATL</div></div>
+  <div class="cb"><div class="cv" style="color:#f7914f">-15.9</div><div class="cl">TSB</div></div>
+  <div class="cb"><div class="cv" style="color:#4f8ef7">+15</div><div class="cl">Race TSB</div></div>
+</div>
+<div class="wk-lbl">Tap a week to expand</div>
+<div class="wk-grid">
+<label class="wkb" for="w1"><div class="wn">W1</div><div style="font-size:8px;color:#9ba3c0">Apr 5</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w2"><div class="wn">W2</div><div style="font-size:8px;color:#9ba3c0">Apr 12</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w3"><div class="wn">W3</div><div style="font-size:8px;color:#9ba3c0">Apr 19</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w4"><div class="wn">W4</div><div style="font-size:8px;color:#9ba3c0">Apr 26</div><div class="dot" style="background:#4f8ef7"></div></label>
+<label class="wkb" for="w5"><div class="wn">W5</div><div style="font-size:8px;color:#9ba3c0">May 3</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w6"><div class="wn">W6</div><div style="font-size:8px;color:#9ba3c0">May 10</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w7"><div class="wn">W7</div><div style="font-size:8px;color:#9ba3c0">May 17</div><div class="dot" style="background:#f7914f"></div></label>
+<label class="wkb" for="w8"><div class="wn">W8</div><div style="font-size:8px;color:#9ba3c0">May 24</div><div class="dot" style="background:#f74f7e"></div></label>
+<label class="wkb" for="w9"><div class="wn">W9</div><div style="font-size:8px;color:#9ba3c0">Jun 1</div><div class="dot" style="background:#4f8ef7"></div></label>
+<label class="wkb" for="w10"><div class="wn">W10</div><div style="font-size:8px;color:#9ba3c0">Jun 8</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w11"><div class="wn">W11</div><div style="font-size:8px;color:#9ba3c0">Jun 15</div><div class="dot" style="background:#4ff79a"></div></label>
+<label class="wkb" for="w12"><div class="wn">W12</div><div style="font-size:8px;color:#9ba3c0">Jun 22</div><div class="dot" style="background:#f7914f"></div></label>
+<label class="wkb" for="w13"><div class="wn">W13</div><div style="font-size:8px;color:#9ba3c0">Jun 29</div><div class="dot" style="background:#f74f7e"></div></label>
+<label class="wkb" for="w14"><div class="wn">W14</div><div style="font-size:8px;color:#9ba3c0">Jul 5</div><div class="dot" style="background:#f74f7e"></div></label>
+</div>
+<div id="wk1" class="wk-panel"><div class="ptag build">Week 1 (Apr 5): Build 1 - Swim Emergency</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.2h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~12h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~680</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">100</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-12</div></div></div><div class="al c">SWIM CRISIS: 4 sessions minimum. 6-week hole from Ramadan entering peak prep.</div><div class="al w">Long run restart: First run over 90 min since Jan 31. Start at 90 min Z2.</div><div class="al i">TSB -15.9. Ramp cap: +8 CTL/week for M60+ (Garmin data: 11 overreaching events last season). Week 1 capped at ~10h to prevent repeat. Tuesday tempo controlled — not a breakthrough session.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d1_0"><label class="ac-head" for="d1_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Rest + Full Recovery Routine</div><div class="sd">Full Monday recovery 25-30 min
+Foam roll: IT band, quads, glutes, upper back
+90/90 hip sequence extended (3 min each side)
+Thoracic extension over foam roll
+Leg swings x15 each direction
+No training. ATL 114.5 - the body needs this day.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_1"><label class="ac-head" for="d1_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Controlled Tempo - 50 min</div><div class="sd">10 min WU (Z2, 6:40-7:00/km, HR below 140)
+3x5 min at Z3 (5:20-5:35/km) with 90 sec jog recovery
+17 min CD
+CADENCE: Garmin cadence alert ON at 175 SPM. Your cadence DROPS at threshold (165-172 spm) — this is the primary form issue to fix. Count: 15 sec = 44 steps right foot.
+Drills before: High knees + A-skips + B-skips (2x20m each)</div></div><div class="sb"><div class="sl str">Gym Session A - Lower Body</div><div class="sd">Goblet Squat 3x12 (light-moderate)
+Single-Leg RDL 3x10 each (bodyweight)
+Hip Thrust 3x15 (banded)
+Calf Raises 3x15 straight + 3x15 bent-knee
+Step-Up with Knee Drive 3x10 each
+Dead Bug 3x8 each side
+Copenhagen Plank 3x20 sec each
+55-60 min total</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_2"><label class="ac-head" for="d1_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - PRIORITY: extend to 2,500m minimum
+Key set: 4x400m aerobic (2:25/100m) + 8x50m SPM drills
+Ask coach to track stroke rate: target 60 SPM</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 45 min</div><div class="sd">All Zone 1-2 (6:30-7:00/km)
+HR below 145 throughout
+FORM FOCUS: Tall posture, relaxed shoulders
+Drills 10 min before</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_3"><label class="ac-head" for="d1_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Additional Session (NEW)</div><div class="sd">2,000-2,500m solo session
+400m WU + 8x200m at 2:20-2:25/100m with 20s rest + 400m CD
+Focus: build endurance, not speed</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_4"><label class="ac-head" for="d1_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min morning routine
+Extra: 5 min hip flexor lunge holds
+Sleep 8h minimum</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_5"><label class="ac-head" for="d1_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Long Ride - Coach Session</div><div class="sd">Cycling coach - target 3.5-4.5h
+Bike at 155-170W NP - nothing above 185W
+Fuel well - brick run immediately after</div></div><div class="sb"><div class="sl run">Brick Run - 25 min</div><div class="sd">0-5 min: Shuffle/reset - short steps only
+5-10 min: Form check - tall, 175 SPM, midfoot
+10-22 min: 5:20-5:40/km (first race-pace rehearsal)
+22-25 min: 4x30 sec tall strides</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d1_6"><label class="ac-head" for="d1_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 90 min (CRITICAL RESTART)</div><div class="sd">FIRST LONG RUN SINCE JAN 31 (60+ day gap)
+Zone 2 entirely (6:30-7:00/km, HR below 145)
+Distance: ~13-14km
+Last 10 min: 4x90 sec at Z3 with 90 sec easy
+NUTRITION: Gel at 45 min mark. Practice race fuel protocol.</div></div><div class="sb"><div class="sl swim">Optional 4th Swim - 30-40 min</div><div class="sd">Solo 1,500-2,000m technique
+Stroke rate drills: count strokes per length, aim for 60 SPM</div></div></div></div>
+</div>
+<div id="wk2" class="wk-panel"><div class="ptag build">Week 2 (Apr 12): Build 2 - Cadence + Swim</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.3h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~12.5h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~710</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">102</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-8</div></div></div><div class="al i">Swim: 4 sessions again. Begin stroke rate drills - target 60 SPM from current 54-58.</div><div class="al i">TSB should improve toward -8. If still very fatigued, reduce brick run effort.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d2_0"><label class="ac-head" for="d2_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility</div><div class="sd">Full 25-30 min Monday recovery routine
+Foam roll + extended 90/90 + thoracic extension</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_1"><label class="ac-head" for="d2_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Tempo Run - 50 min</div><div class="sd">15 min WU
+4x5 min at Z3 (5:15-5:30/km) with 90 sec jog
+13 min CD
+METRONOME at 175 SPM for all intervals</div></div><div class="sb"><div class="sl str">Gym Session B - Upper + Swim Strength</div><div class="sd">Rotator Cuff Band Complex 3x15 each (FIRST)
+Pull-Up or Lat Pulldown 4x8
+Seated Cable Row 3x12
+DB Bent-Over Row 3x10 each
+Pallof Press 3x12 each side
+Plank Shoulder Tap 3x20
+Face Pull 3x15
+50-55 min total</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_2"><label class="ac-head" for="d2_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - ask for SPM drills
+Target 2,500m+
+Key set: 6x100m counting strokes per length
+15-16 strokes per 25m = 60 SPM</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 45 min</div><div class="sd">Metronome at 174 SPM entire run
+Z2 only (6:30-7:00/km)</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_3"><label class="ac-head" for="d2_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim Solo Aerobic - 2,000-2,500m</div><div class="sd">400m WU
+4x500m at 2:22-2:28/100m with 30s rest
+200m CD
+Focus: even pacing across 500m repeats</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_4"><label class="ac-head" for="d2_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min routine. Extra calf/Achilles work.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_5"><label class="ac-head" for="d2_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Long Ride - Coach Session</div><div class="sd">Cycling coach session</div></div><div class="sb"><div class="sl run">Brick Run - 30 min</div><div class="sd">5 min shuffle
+20 min progressive (start 5:45/km, finish 5:20/km)
+5 min CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d2_6"><label class="ac-head" for="d2_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 90 min</div><div class="sd">~14km Zone 2 (6:30-7:00/km)
+Mid-run: 20 min sustained at Z3 (5:15-5:28/km)
+Nutrition: gel at 40 min + electrolytes</div></div><div class="sb"><div class="sl swim">Optional 4th Swim</div><div class="sd">1,500-2,000m technique + stroke rate focus</div></div></div></div>
+</div>
+<div id="wk3" class="wk-panel"><div class="ptag build">Week 3 (Apr 19): Build 3 - Threshold Intro</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~13h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~730</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">104</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-6</div></div></div><div class="al i">Swim: target one 2,500-3,000m continuous session this week.</div><div class="al g">First threshold run. 2x10 min at Z4 (4:45-5:05/km). Start at lower end.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d3_0"><label class="ac-head" for="d3_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility</div><div class="sd">Full 25-30 min Monday recovery routine</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_1"><label class="ac-head" for="d3_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Threshold Run - 50 min</div><div class="sd">15 min WU
+2x10 min at Z4 (4:45-5:05/km) with 3 min recovery
+12 min CD
+First rep at 5:00-5:05/km. Push slightly on second if first felt controlled.</div></div><div class="sb"><div class="sl str">Gym Session A (Load Up)</div><div class="sd">Goblet Squat 4x10 (moderate)
+Single-Leg RDL 3x10 each (light DB)
+Hip Thrust 4x12 (barbell begins)
+Calf Raises 3x15 (single-leg if ready)
+Step-Up 3x10 each
+Dead Bug 3x8 each
+Copenhagen Plank 3x25 sec each</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_2"><label class="ac-head" for="d3_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - push toward 2,500-3,000m
+Key set: 5x400m at 2:20-2:25/100m with 30s rest
+Stroke rate: aim for 59-61 SPM</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 50 min</div><div class="sd">~7km Zone 1-2
+FOCUS: Foot strike under hips (not in front)
+A-skip drills emphasis before session</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_3"><label class="ac-head" for="d3_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Long Aerobic Swim - 2,800-3,000m</div><div class="sd">400m WU
+2,400m aerobic continuous at 2:25/100m (no stopping)
+400m CD
+First race-distance+ swim in training. Even splits throughout.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_4"><label class="ac-head" for="d3_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min routine</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_5"><label class="ac-head" for="d3_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Long Ride - Coach Session</div><div class="sd">Cycling coach</div></div><div class="sb"><div class="sl run">Brick Run - 30 min Tempo</div><div class="sd">5 min form reset
+3x5 min at Z3 race pace (5:15-5:28/km) with 2 min easy
+5 min CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d3_6"><label class="ac-head" for="d3_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 85-90 min</div><div class="sd">~14-15km Zone 2
+Last 15 min: alternate 3 min Z3 / 2 min Z2 x3
+Nutrition: gel at 40 min + 80 min</div></div></div></div>
+</div>
+<div id="wk4" class="wk-panel"><div class="ptag recovery">Week 4 (Apr 26): Recovery - Volume -30%</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">2.5h (3x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach (reduced)</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">2.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~10h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~500</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">103</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">0</div></div></div><div class="al w">Recovery week. Volume drops 30%. Intensities MAINTAINED - just less of it.</div><div class="al i">TSB should reach near zero. Assess: any niggles in Achilles, lower back, or ITB?</div><div class="dr"><input type="checkbox" class="ac-cb" id="d4_0"><label class="ac-head" for="d4_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility (Extended)</div><div class="sd">30 min routine. Extra foam rolling.
+Assess: Achilles tightness? Lower back? ITB? Act on anything that shows up.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_1"><label class="ac-head" for="d4_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Easy Tempo - 45 min</div><div class="sd">10 min WU
+2x8 min at Z3 (5:20-5:35/km) with 2 min recovery
+17 min CD
+Recovery week: same pace, less volume.</div></div><div class="sb"><div class="sl str">Gym Session B</div><div class="sd">Rotator Cuff Band 3x15 (FIRST)
+Pull-Up 4x8
+Seated Cable Row 3x12
+Pallof Press 3x12
+Plank Shoulder Tap 3x20
+Face Pull 3x15
+No new load increases this week</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_2"><label class="ac-head" for="d4_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - maintain 2,000m+ but no long sets this week</div></div><div class="sb"><div class="sl run">Easy Run - 40 min</div><div class="sd">All Z1-Z2. No pace targets. Form and breathing rhythm.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_3"><label class="ac-head" for="d4_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Recovery Swim - 1,500-2,000m</div><div class="sd">Aerobic only - no hard sets
+Technique focus: stroke rate drills only</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_4"><label class="ac-head" for="d4_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min routine only. Sleep priority.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_5"><label class="ac-head" for="d4_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Ride - Coach (Shorter)</div><div class="sd">Reduced volume - cycling coach</div></div><div class="sb"><div class="sl run">Brick Run - 20 min (Easy)</div><div class="sd">Easy 15 min with 4x30 sec strides at race pace</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d4_6"><label class="ac-head" for="d4_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 70 min</div><div class="sd">~11km all Zone 2, no surges
+Let the body absorb 3 weeks of build</div></div></div></div>
+</div>
+<div id="wk5" class="wk-panel"><div class="ptag build">Week 5 (May 3): Peak Build 1 - Threshold Extended</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~13.5h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~760</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">106</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-5</div></div></div><div class="al i">Swim: target one 3,000m+ continuous session. First full Roth distance swim.</div><div class="al g">Threshold steps up: 3x8 min at Z4. Total threshold time 24 min.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d5_0"><label class="ac-head" for="d5_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility</div><div class="sd">Full 25-30 min Monday recovery routine</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_1"><label class="ac-head" for="d5_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Threshold Run - 50 min</div><div class="sd">15 min WU
+3x8 min at Z4 (4:45-5:05/km) with 2.5 min recovery
+11 min CD
+Total Z4: 24 min. Run at 4:50-5:00/km - sustainable hard, not all-out.</div></div><div class="sb"><div class="sl str">Gym Session A (Load Phase)</div><div class="sd">Goblet Squat 4x10 (heavy)
+Single-Leg RDL 3x10 each (moderate DB)
+Hip Thrust 4x12 (barbell load up)
+Single-Leg Calf Raises 3x12 each
+Step-Up 3x10 each
+Dead Bug 3x8 each
+Copenhagen Plank 3x30 sec each</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_2"><label class="ac-head" for="d5_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - 2,500m+ including 400m threshold repeats at 2:15-2:20/100m</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 50 min</div><div class="sd">175-178 SPM cadence — use Garmin cadence alert
+Short strides at end: 4x20 sec at Z4</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_3"><label class="ac-head" for="d5_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Long Swim - 3,000m+ (ROTH DISTANCE)</div><div class="sd">400m WU
+3,000m aerobic continuous at 2:23-2:28/100m
+200m CD
+Note split at 1,900m (St. Polten distance benchmark)</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_4"><label class="ac-head" for="d5_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">Pre-long weekend: extra hip flexor + calf work</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_5"><label class="ac-head" for="d5_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Long Ride - Coach Session</div><div class="sd">Cycling coach - longer ride this peak week
+Target race IF: 0.87-0.92 (167-177W NP) for sustained sections</div></div><div class="sb"><div class="sl run">Brick Run - 35 min (Race Rehearsal)</div><div class="sd">5 min shuffle
+25 min at exact goal pace 5:10-5:25/km
+5 min CD
+FIRST true race-pace brick at St. Polten target pace.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d5_6"><label class="ac-head" for="d5_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 90 min</div><div class="sd">~15km
+30 min Z2 / 20 min Z3 (5:15-5:28/km) / 30 min Z2 / 10 min CD
+Nutrition: gel at 40 min + 80 min</div></div></div></div>
+</div>
+<div id="wk6" class="wk-panel"><div class="ptag build">Week 6 (May 10): Peak Build 2 - Sustained Race Pace</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">2x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~14h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~760</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">108</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-4</div></div></div><div class="al g">KEY SESSION: 20 min sustained at exact race pace 5:10-5:25/km. Most race-specific run of program.</div><div class="al i">Last full swim build week before taper. Target 3,000m+ in Thursday session.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d6_0"><label class="ac-head" for="d6_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility</div><div class="sd">Full 25-30 min Monday recovery routine</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_1"><label class="ac-head" for="d6_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Race-Pace Sustained Run - 50 min</div><div class="sd">15 min WU
+20 min sustained at Z3 race pace (5:10-5:25/km)
+15 min CD
+KEY SESSION. 20 min continuous at target race pace.
+If desperate, reduce to 5:28/km.</div></div><div class="sb"><div class="sl str">Gym Session B</div><div class="sd">Rotator Cuff Band 3x15 (FIRST)
+Pull-Up 4x8 (add weight if able)
+Seated Cable Row 3x12
+DB Bent-Over Row 3x10 each
+Pallof Press 3x12
+Plank Shoulder Tap 3x20
+Face Pull 3x15</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_2"><label class="ac-head" for="d6_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - 2,500-3,000m including race-pace 200m repeats at 2:15/100m</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 50 min</div><div class="sd">Form assessment. Check: cadence 175 SPM? Posture tall? Foot strike under hips?</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_3"><label class="ac-head" for="d6_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Peak Swim - 3,200m</div><div class="sd">400m WU
+2,400m aerobic continuous
+400m threshold (2:10-2:18/100m)
+400m CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_4"><label class="ac-head" for="d6_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">Daily 10 min</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_5"><label class="ac-head" for="d6_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Long Ride - Coach Session</div><div class="sd">Cycling coach - peak ride of program</div></div><div class="sb"><div class="sl run">Peak Brick Run - 35 min (Negative Split)</div><div class="sd">5 min form reset
+30 min negative split:
+First 15 min: 5:40/km (hold back)
+Second 15 min: 5:15-5:25/km (race pace)
+Feel the acceleration on tired legs.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d6_6"><label class="ac-head" for="d6_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 95-100 min (PEAK)</div><div class="sd">~16-17km - Peak long run before St. Polten taper
+Last 20 min: 5x2 min at Z3 with 1 min recovery
+Nutrition: full race protocol - gel every 35 min + electrolytes</div></div></div></div>
+</div>
+<div id="wk7" class="wk-panel"><div class="ptag taper">Week 7 (May 17): St. Polten Taper - Volume -40%</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">2.5h (3x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach (reduced)</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">2.0h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">1x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~9h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~480</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">107</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+4</div></div></div><div class="al w">Taper begins. Volume -40%, intensities MAINTAINED. The fitness is built - do not add more.</div><div class="al i">Expect legs to feel flat days 3-4 of taper (normal). Do NOT add extra sessions.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d7_0"><label class="ac-head" for="d7_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Rest + Mobility</div><div class="sd">Extended routine - extra hip flexor + calf work</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_1"><label class="ac-head" for="d7_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Taper Sharpener - 45 min</div><div class="sd">10 min WU
+3x5 min at Z3/Z4 boundary (4:55-5:10/km) with 2 min recovery
+20 min CD
+Should feel controlled and fast.</div></div><div class="sb"><div class="sl str">Gym Maintenance C (Last quality gym before race)</div><div class="sd">Goblet Squat 3x8
+Single-Leg RDL 2x8 each
+Single-Leg Calf Raises 2x12
+Pallof Press + Dead Bug 2x10
+Rotator Cuff Band 2x15
+Moderate load only</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_2"><label class="ac-head" for="d7_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach (Reduced)</div><div class="sd">Coach Ian - 2,000m max</div></div><div class="sb"><div class="sl run">Easy Run - 35 min</div><div class="sd">Z1-Z2 only. Form maintenance.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_3"><label class="ac-head" for="d7_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - 1,800m Quality</div><div class="sd">400m WU
+6x200m at race pace (2:15-2:20/100m)
+400m CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_4"><label class="ac-head" for="d7_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min only</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_5"><label class="ac-head" for="d7_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Coach Ride - Reduced</div><div class="sd">2-2.5h Zone 2 with 2x10 min at race IF (167-177W)</div></div><div class="sb"><div class="sl run">Easy Brick - 20 min</div><div class="sd">Easy with 4x30 sec strides at race pace</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d7_6"><label class="ac-head" for="d7_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Long Run - 55 min</div><div class="sd">~9km all Zone 2
+Last meaningful run before race week.
+Form check: 175-178 SPM locked in (cadence drops at harder efforts — resist this), posture good.</div></div></div></div>
+</div>
+<div id="wk8" class="wk-panel"><div class="al c">⚠️ HISTORY: Raced twice in 6 days Dec 2025 → flu. Rule: No race efforts within 14 days of St. Pölten or 21 days of Roth. Protect the immune system.</div>
+<div class="ptag race-tag">Week 8 (May 24): RACE WEEK - St. Polten 70.3</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">1.5h</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">light recon</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">0.7h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">OFF</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~3h+RACE</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~250</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">104</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+15</div></div></div><div class="al c">RACE WEEK. Volume -65% from peak. No new fitness to build - only sharpen.</div><div class="al g">TSB target race day: +12 to +20. Light, fast, eager to race.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d8_0"><label class="ac-head" for="d8_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Mobility Only</div><div class="sd">Sleep. Eat well. Hydrate.
+10 min mobility only.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_1"><label class="ac-head" for="d8_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Race Week Run - 25 min</div><div class="sd">10 min easy WU
+4x1 min at race pace (5:15-5:25/km) with 2 min easy
+7 min CD
+Strides only - do NOT go hard</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_2"><label class="ac-head" for="d8_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Confidence Swim - 2,000m</div><div class="sd">Technique session
+4x200m at race pace (2:15/100m)
+Feel sharp and efficient</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_3"><label class="ac-head" for="d8_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Pre-Race Shake-Out - 15 min</div><div class="sd">15 min very easy + 3x20 sec race-pace strides
+Feet should feel snappy and light</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_4"><label class="ac-head" for="d8_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Recon Ride + Bike Check</div><div class="sd">30-45 min easy spin
+Course recon if available - check T1/T2 layout
+Verify: gears, brakes, nutrition on bike, helmet fit</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_5"><label class="ac-head" for="d8_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest - RACE TOMORROW</div><div class="sd">Legs up. Eat carbs (8g/kg body weight). Sleep 8h.
+
+RACE PLAN:
+SWIM: Start controlled. Do NOT sprint first 200m.
+BIKE: 167-177W NP. Fuel every 20-25 min. Save legs for run.
+T2: Short steps + activate glutes for first 5 min before pushing pace.
+RUN Km 1-3: 5:25-5:40/km (hold back)
+RUN Km 4-16: 5:10-5:28/km (target)
+RUN Km 17-21: Push to 5:05-5:15 if well-fuelled
+FUEL: Gel every 25 min, 50-60g carbs/hr</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d8_6"><label class="ac-head" for="d8_6"><span class="dn">RACE DAY May 30</span><span style="display:flex;align-items:center;gap:3px"><span class="tg race">race</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">CHALLENGE ST. POLTEN 70.3</div><div class="sd">RACE DAY - May 30, 2026
+
+TARGETS:
+Swim 1.9km: ~42-44 min (2:15-2:20/100m)
+Bike 90km: ~2:40-2:50 (167-177W NP)
+Run 21.1km: sub 1:55 (5:10-5:28/km)
+Target total: Sub 5:15
+
+CADENCE: 175 SPM from T2 first stride</div></div></div></div>
+</div>
+<div id="wk9" class="wk-panel"><div class="ptag recovery">Week 9 (Jun 1): Post-Race Recovery - Active Only</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">easy</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">easy</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">25min Thu</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">OFF</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~4h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~200</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">98</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+10</div></div></div><div class="al c">No running until Thursday minimum. 70.3 causes significant muscle damage. Respect recovery.</div><div class="al i">Review St. Polten race data with coaches. Plan Roth final build adjustments.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d9_0"><label class="ac-head" for="d9_0"><span class="dn">Mon-Wed</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Full Rest Days</div><div class="sd">No running. No hard training.
+Monday: full recovery routine 25-30 min
+Tue/Wed: daily 10 min mobility only
+Walk, stretch, sleep, eat protein (1.6-2g/kg/day)</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d9_1"><label class="ac-head" for="d9_1"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Easy Jog - 25 min</div><div class="sd">Zone 1 only (6:50-7:30/km)
+If legs not ready, wait until Friday
+No drills, no pace work, no effort</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d9_2"><label class="ac-head" for="d9_2"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Easy Swim - Technique</div><div class="sd">1,500-2,000m technique only
+Stroke rate maintenance at 60 SPM</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d9_3"><label class="ac-head" for="d9_3"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Easy Spin - 90 min</div><div class="sd">Zone 2 only (140-160W)
+Blood flow recovery, no intervals
+Mental download: what worked at St. Polten, adjustments for Roth</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d9_4"><label class="ac-head" for="d9_4"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Roth Plan Review</div><div class="sd">Review race data. Light 10 min mobility only.</div></div></div></div>
+</div>
+<div id="wk10" class="wk-panel"><div class="ptag build">Week 10 (Jun 8): Roth Build 1 - Long Rides Begin</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach (5-5.5h)</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">1x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~14h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~720</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">101</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-3</div></div></div><div class="al c">KEY SHIFT: Roth Z3 pace is 5:35-5:50/km (not 5:10). Roth = duration at sustainable effort.</div><div class="al w">Long rides target 5-5.5h. First Roth-specific long ride this week.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d10_0"><label class="ac-head" for="d10_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility</div><div class="sd">Full Monday recovery routine 25-30 min</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_1"><label class="ac-head" for="d10_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Roth Tempo - 55 min</div><div class="sd">15 min WU
+2x12 min at Roth Z3 (5:35-5:50/km) with 3 min recovery
+17 min CD
+Pace is 20-30 sec/km slower than St. Polten intervals. Extending duration not pace.</div></div><div class="sb"><div class="sl str">Gym Maintenance C</div><div class="sd">Goblet Squat 3x8
+Single-Leg RDL 2x8 each
+Single-Leg Calf Raises 2x12
+Pallof Press + Dead Bug 2x10
+Rotator Cuff Band 2x15
+35 min</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_2"><label class="ac-head" for="d10_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - push toward 3,000-3,500m
+Roth swim fitness requires regular 3,500m+ sessions now</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 50 min</div><div class="sd">Zone 2 only. Think: first 10km of the Roth marathon.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_3"><label class="ac-head" for="d10_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Long Swim - 3,500m</div><div class="sd">400m WU
+3,000m aerobic continuous at 2:23-2:28/100m
+400m CD
+Note splits at 3,000m and 3,800m - Roth distance awareness</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_4"><label class="ac-head" for="d10_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">Pre-peak ride weekend - extra hip flexor + calf work</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_5"><label class="ac-head" for="d10_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Peak Roth Long Ride 1 - Coach (5-5.5h)</div><div class="sd">FIRST ROTH-SPECIFIC LONG RIDE
+Target: 5-5.5h / 140-160km
+Ride at 155-168W NP (Roth race IF: 0.83-0.89)
+Fuel and hydrate exactly as race day</div></div><div class="sb"><div class="sl run">Roth Brick Run - 35 min</div><div class="sd">5 min shuffle
+30 min at Roth goal pace 6:00-6:20/km
+How do legs feel at 6:10/km after 5+ hour bike?
+Central diagnostic for your Roth race plan.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d10_6"><label class="ac-head" for="d10_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Roth Long Run - 90-95 min</div><div class="sd">~16-17km Zone 2
+Nutrition: gel every 30 min (50-60g carbs/hr) - full Roth fuelling protocol</div></div><div class="sb"><div class="sl swim">Optional 4th Swim</div><div class="sd">1,500-2,000m easy + technique</div></div></div></div>
+</div>
+<div id="wk11" class="wk-panel"><div class="ptag build">Week 11 (Jun 15): ROTH PEAK WEEK - Last Hard Block</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">3.5h (4x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach (5.5-6h)</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">3.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">1x</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~15h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~760</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">105</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#f74f7e">-5</div></div></div><div class="al c">PEAK WEEK for Roth. Highest training stimulus of the entire 14-week program.</div><div class="al w">M60-64 recovery: avoid two consecutive days above 100 TSS. Friday rest is non-negotiable.</div><div class="al i">Second peak Roth ride: 5.5-6h. Last major training stimulus before taper.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d11_0"><label class="ac-head" for="d11_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg mob">mob</span> <span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl mob">Recovery + Mobility CRITICAL</div><div class="sd">Full 25-30 min routine. Extra time on thoracic extension + hip flexors.
+You need full range for 6h in aero.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_1"><label class="ac-head" for="d11_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span> <span class="tg str">str</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Roth Threshold Extended - 60 min</div><div class="sd">15 min WU
+3x10 min at Roth Z3 (5:35-5:50/km) with 2.5 min recovery
+17 min CD
+Peak run for Roth. Total Z3 time: 30 min.</div></div><div class="sb"><div class="sl str">Gym Maintenance C (LAST BEFORE ROTH)</div><div class="sd">Same as Week 10. Last strength session before Roth taper.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_2"><label class="ac-head" for="d11_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach Session</div><div class="sd">Coach Ian - 3,000-3,500m target</div></div><div class="sb"><div class="sl run">Easy Z2 Run - 55 min</div><div class="sd">Zone 2 only. Recovery run before peak ride weekend.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_3"><label class="ac-head" for="d11_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">PEAK SWIM - 3,800m (ROTH RACE DISTANCE)</div><div class="sd">400m WU
+3,400m aerobic continuous at 2:23/100m
+Total: 3,800m
+FIRST FULL ROTH RACE DISTANCE SWIM IN TRAINING.
+Note how you feel at 2,800m and 3,400m.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_4"><label class="ac-head" for="d11_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">CRITICAL REST DAY</div><div class="sd">Full rest before peak ride. Eat well, sleep 8h. No exceptions.
+Mobility 10 min only.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_5"><label class="ac-head" for="d11_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">PEAK ROTH RIDE 2 - Coach (5.5-6h)</div><div class="sd">PEAK RIDE of the entire program
+Target: 5.5-6h / 155-175km
+Fuel and hydrate exactly as race day
+Ride at 158-168W NP - do not exceed 175W sustained</div></div><div class="sb"><div class="sl run">Peak Roth Brick - 40 min</div><div class="sd">5 min shuffle
+35 min at Roth marathon pace 6:00-6:15/km
+Peak brick for Roth. Most important non-race run of the program.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d11_6"><label class="ac-head" for="d11_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Roth Peak Long Run - 100 min</div><div class="sd">~18-19km - PEAK LONG RUN for Roth
+Zone 2 throughout
+Full nutrition: gel every 30 min (50-60g carbs/hr)
+Last long run before Roth taper.</div></div></div></div>
+</div>
+<div id="wk12" class="wk-panel"><div class="ptag taper">Week 12 (Jun 22): Roth Taper 1 - Volume -50%</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">2.5h (3x)</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">Coach (reduced)</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">2.0h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">OFF</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~8.5h</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~440</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">103</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+2</div></div></div><div class="al w">Roth taper starts. 25-day taper is optimal for full IM. Resist urge to add volume.</div><div class="al i">TSB target by race day Jul 5: +20 to +30. This week should reach +2 to +5.</div><div class="al c">NO race efforts or TT attempts from this week onward. Rest is the training.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d12_0"><label class="ac-head" for="d12_0"><span class="dn">Monday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Mobility</div><div class="sd">Full 25 min routine. Mental preparation begins.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_1"><label class="ac-head" for="d12_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Taper Quality Run - 40 min</div><div class="sd">10 min WU
+3x6 min at Roth race pace (6:00-6:20/km) with 2 min easy
+16 min CD
+Feel the pace. Should feel very comfortable now.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_2"><label class="ac-head" for="d12_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - Coach (Reduced)</div><div class="sd">Coach Ian - 1,800-2,000m
+Maintain stroke rate practice 60 SPM</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_3"><label class="ac-head" for="d12_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Swim - 1,800m Quality</div><div class="sd">400m WU
+4x300m at race pace (2:18-2:22/100m)
+400m CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_4"><label class="ac-head" for="d12_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Daily Mobility</div><div class="sd">10 min + extra calf work for the marathon ahead</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_5"><label class="ac-head" for="d12_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span> <span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Taper Ride - Coach (2.5-3h)</div><div class="sd">Zone 2 ride 2.5-3h max
+2x10 min at race effort (160-170W)</div></div><div class="sb"><div class="sl run">Easy Brick - 20 min</div><div class="sd">Easy form run + 4x30 sec strides at Roth marathon pace</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d12_6"><label class="ac-head" for="d12_6"><span class="dn">Sunday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Easy Long Run - 60 min</div><div class="sd">~10km Zone 2
+Last meaningful long run before Roth.
+Form check: cadence 175 SPM, posture, foot strike.</div></div></div></div>
+</div>
+<div id="wk13" class="wk-panel"><div class="al c">⚠️ HISTORY: Raced twice in 6 days Dec 2025 → flu. Rule: No race efforts within 14 days of St. Pölten or 21 days of Roth. Protect the immune system.</div>
+<div class="ptag race-tag">Week 13 (Jun 29): RACE WEEK - Challenge Roth</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">1h</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">easy recon</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">0.5h</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">OFF</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">~2.5h+RACE</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~180</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">98</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+22</div></div></div><div class="al c">ROTH RACE WEEK. TSB approaching +20 to +30 by race day.</div><div class="al c">NO race efforts, no hard TT, no extra volume. Rest IS the training.</div><div class="al w">Carb loading begins Wednesday: 8-10g carbohydrates per kg body weight per day.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d13_0"><label class="ac-head" for="d13_0"><span class="dn">Mon-Tue</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest + Mobility Only</div><div class="sd">Sleep. Eat well. Hydrate 3L+ per day.
+Carb loading begins Wednesday.
+Mobility 10 min only.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_1"><label class="ac-head" for="d13_1"><span class="dn">Tuesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Race Week Run - 25 min</div><div class="sd">10 min easy
+3x3 min at Roth goal pace (6:10-6:20/km) with 2 min easy
+6 min CD</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_2"><label class="ac-head" for="d13_2"><span class="dn">Wednesday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Open Water / Pool Swim - 2,000m</div><div class="sd">Technique only. Familiarise with course if possible.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_3"><label class="ac-head" for="d13_3"><span class="dn">Thursday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">Pre-Race Shake-Out - 15 min</div><div class="sd">15 min easy + 3x20 sec strides
+Legs should feel electric and ready</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_4"><label class="ac-head" for="d13_4"><span class="dn">Friday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Course Recon Ride - 45 min</div><div class="sd">Easy Zone 1-2 spin
+Recon: Solarberg climb, T1/T2, aid station positions
+Final bike check complete</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_5"><label class="ac-head" for="d13_5"><span class="dn">Saturday</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Rest - RACE TOMORROW</div><div class="sd">Legs elevated. Eat 8-10g carbs/kg. Sleep 8h.
+
+ROTH EXECUTION PLAN:
+SWIM 3.8km: Start wide. Build intensity.
+Target: 52-56 min at 2:18-2:22/100m. Stroke rate 60-62 SPM.
+
+BIKE 180km: 160-170W NP. DO NOT exceed 175W sustained.
+Fuel: every 25 min, 70-80g carbs/hr, salt every 45 min.
+
+T2: Calm. Walk/jog first 200m. Reset posture. Activate glutes.
+
+MARATHON:
+Km 1-10: 6:20-6:40/km (DISCIPLINE - slower than it feels)
+Km 10-30: 6:00-6:20/km settled
+Km 30-42: give everything
+FUEL: Every single aid station. Never miss a gel.
+
+WARNING: Do NOT run Km 1-10 at St. Polten pace.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d13_6"><label class="ac-head" for="d13_6"><span class="dn">RACE DAY Jul 5</span><span style="display:flex;align-items:center;gap:3px"><span class="tg race">race</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">CHALLENGE ROTH - FULL IRONMAN</div><div class="sd">July 5, 2026
+
+SWIM 3.8km - BIKE 180km - RUN 42.2km
+
+TARGETS:
+Swim: 52-56 min
+Bike: 5:00-5:20 (160-170W NP)
+Marathon: ~4:15-4:30 (6:00-6:20/km)
+Target total: Sub 11:00 (stretch) / Sub 11:30 (solid)
+
+KEY RULE: First 10km of marathon = where Roth is won or lost.</div></div></div></div>
+</div>
+<div id="wk14" class="wk-panel"><div class="ptag recovery">Week 14 (Jul 5+): Post-Roth Recovery</div>
+<div class="wstats"><div class="ws"><div class="wv" style="color:#4f8ef7">easy</div><div class="wl">Swim</div></div><div class="ws"><div class="wv" style="color:#f7914f">easy</div><div class="wl">Bike</div></div><div class="ws"><div class="wv" style="color:#4ff79a">walk only</div><div class="wl">Run</div></div><div class="ws"><div class="wv" style="color:#f74f7e">OFF</div><div class="wl">Gym</div></div><div class="ws"><div class="wv" style="color:#e8eaf0">rest</div><div class="wl">Total</div></div></div><div class="lbar"><div class="li"><div class="ll">TSS</div><div class="lv">~100</div></div><div class="li"><div class="ll">CTL</div><div class="lv" style="color:#4ff79a">95</div></div><div class="li"><div class="ll">TSB</div><div class="lv" style="color:#4ff79a">+30</div></div></div><div class="al g">DONE. Challenge Roth complete. Full recovery protocol for 2+ weeks minimum.</div><div class="al i">No running for 7-10 days. No hard training for 14 days. Sleep, eat, celebrate.</div><div class="dr"><input type="checkbox" class="ac-cb" id="d14_0"><label class="ac-head" for="d14_0"><span class="dn">Days 1-3</span><span style="display:flex;align-items:center;gap:3px"><span class="tg rest">rest</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl rest">Complete Rest</div><div class="sd">Walk only. No training.
+Eat 2g protein/kg/day for muscle repair.
+Sleep 8-9h minimum.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d14_1"><label class="ac-head" for="d14_1"><span class="dn">Days 4-5</span><span style="display:flex;align-items:center;gap:3px"><span class="tg swim">swim</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl swim">Easy Swim - 1,000m</div><div class="sd">Just move. Technique only. No pace or effort.</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d14_2"><label class="ac-head" for="d14_2"><span class="dn">Days 6-7</span><span style="display:flex;align-items:center;gap:3px"><span class="tg bike">bike</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl bike">Easy Spin - 30 min</div><div class="sd">Zone 1 only (below 140W)</div></div></div></div>
+<div class="dr"><input type="checkbox" class="ac-cb" id="d14_3"><label class="ac-head" for="d14_3"><span class="dn">Days 8-14</span><span style="display:flex;align-items:center;gap:3px"><span class="tg run">run</span><span class="arr">v</span></span></label><div class="ac-body-day"><div class="sb"><div class="sl run">First Easy Jog - if ready</div><div class="sd">20-30 min Zone 1 only if legs fully recovered
+No pressure - wait until fully ready</div></div></div></div>
+</div>
+</div>
+<div id="pg2" class="pg">
+<input type="radio" name="gym" id="gA" checked>
+<input type="radio" name="gym" id="gB">
+<input type="radio" name="gym" id="gC">
+<div class="al w">M60-64 protocol: Session A + B alternating Weeks 1-7, drops to 1x Maintenance (C) Weeks 10-11. OFF last 10 days before each race.</div>
+<div class="gp">
+<div class="gtabs">
+  <label class="gtab" for="gA">Session A - Lower Body</label>
+  <label class="gtab" for="gB">Session B - Upper + Swim</label>
+  <label class="gtab" for="gC">Maintenance C (Wk 8+)</label>
+</div>
+
+<div id="gsA" class="gs">
+<div class="al c">Priority targets: lower back (SL-RDL, dead bug), calves/Achilles (2-position calf raise), hip stability (Copenhagen plank), glute power (hip thrust)</div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA0"><label class="ac-head" for="xA0"><div><div class="en">1. Goblet Squat</div><div class="em">4x10 - 2 sec eccentric - pause at bottom</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Quads</span> <span class="mtag">Glutes</span> <span class="mtag">Core</span></div><div class="cue">Chest up, knees track over toes, sit deep. Feel glutes fire at top. Direct carryover to run power and bike stability. Prioritise full range over load.
+Wk 1-3: 3x12 light | Wk 4-6: 4x10 moderate-heavy | Wk 7: 4x8 heavy<a class="vlink" href="https://www.youtube.com/watch?v=mF5tnEBrdkc" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA1"><label class="ac-head" for="xA1"><div><div class="en">2. Single-Leg RDL</div><div class="em">3x10 each side - 3 sec eccentric - NON-NEGOTIABLE</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Hamstrings</span> <span class="mtag">Glutes</span> <span class="mtag">Lower Back</span></div><div class="cue">No.1 Priority for lower back + GCT BALANCE. ALWAYS start LEFT side. GCT data: right foot 52-53% contact = left glute weak. Hip hinge, neutral spine, 3-sec eccentric. Left side will feel harder — that is the gap to close.
+Wk 1-2: bodyweight | Wk 3-5: light DB | Wk 6-7: moderate DB<a class="vlink" href="https://www.youtube.com/watch?v=Zfr6wizR8rs" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA2"><label class="ac-head" for="xA2"><div><div class="en">3. Hip Thrust</div><div class="em">4x12 - 2 sec hold at top - barbell or banded</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Glutes</span> <span class="mtag">Lower Back</span> <span class="mtag">Hamstrings</span></div><div class="cue">Critical for T2 transition AND fixing GCT imbalance. Do 2 extra LEFT single-leg hip thrusts after each set. Full extension + 2 sec squeeze — feel left glute fire. GCT data shows left side underloading.
+Wk 1-3: banded | Wk 4+: barbell<a class="vlink" href="https://www.youtube.com/watch?v=pF17m_CXfL0" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA3"><label class="ac-head" for="xA3"><div><div class="en">4. Two-Position Calf Raise</div><div class="em">3x15 straight-leg + 3x15 bent-knee on step edge</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Gastrocnemius</span> <span class="mtag">Soleus</span> <span class="mtag">Achilles</span></div><div class="cue">Straight leg = gastrocnemius (run propulsion). Bent knee = soleus (run endurance + Achilles loading). Full range, 3 sec down, 1 sec pause at bottom.
+Progress to single-leg from Week 4.<a class="vlink" href="https://www.youtube.com/watch?v=qPd73snQfUs" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA4"><label class="ac-head" for="xA4"><div><div class="en">5. Step-Up with Knee Drive</div><div class="em">3x10 each leg - controlled descent - from 40-50cm box</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Quads</span> <span class="mtag">Glutes</span> <span class="mtag">Hip Flexors</span></div><div class="cue">START WITH LEFT FOOT on box every set (GCT data: left glute weakness confirmed). Drive from heel of top foot only. Knee to 90 degrees. Asymmetry that shows in your GCT balance will reduce within 3-4 weeks.<a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA5"><label class="ac-head" for="xA5"><div><div class="en">6. Dead Bug</div><div class="em">3x8 each side - lumbar spine FLAT to floor always</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Deep Core</span> <span class="mtag">Lower Back Stabilisers</span></div><div class="cue">Most important lower back protection exercise in the program. Press lumbar spine into floor throughout entire set. If back arches at all - stop and reset. Opposite arm and leg extend slowly.<a class="vlink" href="https://www.youtube.com/watch?v=QXKBsQt9eZU" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xA6"><label class="ac-head" for="xA6"><div><div class="en">7. Copenhagen Side Plank</div><div class="em">3x20 sec each side - progress to 40 sec</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Hip Adductors</span> <span class="mtag">Obliques</span> <span class="mtag">Groin</span></div><div class="cue">Top foot on bench, bottom leg hanging. Level hips. Prevents groin and hip impingement common in high-volume cyclists. +5 sec per week progression.<a class="vlink" href="https://www.youtube.com/watch?v=nhGK-DxiGBE" target="_blank">Watch Demo</a></div></div></div>
+</div>
+<div id="gsB" class="gs">
+<div class="al i">Swim-specific: Lats (propulsion), rotator cuff health (shoulder history Sep 2025), anti-rotation core for aero stability</div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB0"><label class="ac-head" for="xB0"><div><div class="en">1. Pull-Up or Lat Pulldown</div><div class="em">4x8 - full hang - initiate with lats not arms</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Lats</span> <span class="mtag">Rhomboids</span></div><div class="cue">Pull elbows to hip pockets - not pulling with arms. Primary swim propulsion muscle. Pull-up preferred, cable pulldown supinated grip as alternative.<a class="vlink" href="https://www.youtube.com/watch?v=SALxEARiMkw" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB1"><label class="ac-head" for="xB1"><div><div class="en">2. Rotator Cuff Band Complex</div><div class="em">3x15 each: ext rotation, int rotation, diagonal - EVERY SESSION FIRST</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Supraspinatus</span> <span class="mtag">Infraspinatus</span> <span class="mtag">Teres Minor</span></div><div class="cue">Shoulder history Sep 2025 + increasing swim volume = non-negotiable. Light band only. 8 minutes. Always do at session START before any fatigue builds.<a class="vlink" href="https://www.youtube.com/watch?v=gKF8MxsJkb0" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB2"><label class="ac-head" for="xB2"><div><div class="en">3. Seated Cable Row</div><div class="em">3x12 - neutral grip - retract scapula first</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Mid-Back</span> <span class="mtag">Rear Delts</span> <span class="mtag">Rhomboids</span></div><div class="cue">Pull to lower sternum, squeeze shoulder blades at end. Corrects rounded-shoulder posture from 5+ hrs in aero. Focus on scapula movement, not arm pull.<a class="vlink" href="https://www.youtube.com/watch?v=GZbfZ033f74" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB3"><label class="ac-head" for="xB3"><div><div class="en">4. DB Bent-Over Row</div><div class="em">3x10 each side - hip-hinged aero position</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Lats</span> <span class="mtag">Lower Back Stability</span></div><div class="cue">Hip-hinged position mimics aero tuck - this is intentional. Brace core for full set. Neutral spine throughout. Builds lower back endurance in cycling-specific position.<a class="vlink" href="https://www.youtube.com/watch?v=FWJR5Ve8bnQ" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB4"><label class="ac-head" for="xB4"><div><div class="en">5. Pallof Press (Anti-Rotation)</div><div class="em">3x12 each side - 2 sec hold fully extended</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Obliques</span> <span class="mtag">Transverse Abdominis</span></div><div class="cue">Resist rotation throughout - the cable wants to twist you. Hold extended 2 sec each rep. Most specific core exercise for running economy. Keeps pelvis stable at km 35+ of Roth marathon.<a class="vlink" href="https://www.youtube.com/watch?v=Eo9LiVThSmM" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB5"><label class="ac-head" for="xB5"><div><div class="en">6. Plank Shoulder Tap</div><div class="em">3x20 taps total - minimal hip rotation</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Core</span> <span class="mtag">Shoulders</span> <span class="mtag">Stability</span></div><div class="cue">Feet wide, slow deliberate tap, resist any lateral hip shift. Trains the stability needed to hold aero for 5-6 hours without lower back breakdown.<a class="vlink" href="https://www.youtube.com/watch?v=KPmxxLufrKY" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xB6"><label class="ac-head" for="xB6"><div><div class="en">7. Face Pull</div><div class="em">3x15 - elbows high - external rotation at end</div></div><span class="arr">v</span></label><div class="eb"><div style="margin:4px 0"><span class="mtag">Rear Delts</span> <span class="mtag">Rotator Cuff</span></div><div class="cue">Pull to face level, elbows high and wide, hands finish beside ears. Corrects swimmer shoulder impingement pattern. Light weight, high rep, slow. Always last exercise.<a class="vlink" href="https://www.youtube.com/watch?v=0Po47vvj9g4" target="_blank">Watch Demo</a></div></div></div>
+</div>
+<div id="gsC" class="gs">
+<div class="al w">Weeks 8-12: 1 session/week only, 30-40 min. OFF last 10 days before each race.</div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xC0"><label class="ac-head" for="xC0"><div><div class="en">1. Goblet Squat</div><div class="em">3x8 moderate load</div></div><span class="arr">v</span></label><div class="eb"><div class="cue">Heavier than build phase but fewer sets. Preserve neuromuscular pattern without accumulating fatigue.<a class="vlink" href="https://www.youtube.com/watch?v=mF5tnEBrdkc" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xC1"><label class="ac-head" for="xC1"><div><div class="en">2. Single-Leg RDL</div><div class="em">2x8 each side - non-negotiable even in maintenance</div></div><span class="arr">v</span></label><div class="eb"><div class="cue">Never drop below 2 sets of SL-RDL. Lower back stability must be maintained through taper and race week.<a class="vlink" href="https://www.youtube.com/watch?v=Zfr6wizR8rs" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xC2"><label class="ac-head" for="xC2"><div><div class="en">3. Single-Leg Calf Raises</div><div class="em">2x12 each leg on step edge</div></div><span class="arr">v</span></label><div class="eb"><div class="cue">Single-leg only during maintenance. Maintains Achilles tendon loading without taxing quad/hamstring recovery needed for race day.<a class="vlink" href="https://www.youtube.com/watch?v=qPd73snQfUs" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xC3"><label class="ac-head" for="xC3"><div><div class="en">4. Pallof Press + Dead Bug Superset</div><div class="em">2x10 each</div></div><span class="arr">v</span></label><div class="eb"><div class="cue">Core stability is last quality to drop and must be maintained through taper to protect lower back for race day.<a class="vlink" href="https://www.youtube.com/watch?v=QXKBsQt9eZU" target="_blank">Watch Demo</a></div></div></div>
+<div class="ec"><input type="checkbox" class="ac-cb" id="xC4"><label class="ac-head" for="xC4"><div><div class="en">5. Rotator Cuff Band Work</div><div class="em">2x15 each direction - very light band</div></div><span class="arr">v</span></label><div class="eb"><div class="cue">Keep even in race week with very light band. Shoulder protection highest priority as swim volume peaks toward Roth.<a class="vlink" href="https://www.youtube.com/watch?v=gKF8MxsJkb0" target="_blank">Watch Demo</a></div></div></div>
+</div>
+
+</div></div>
+<div id="pg3" class="pg">
+<div class="al i">Priority areas: hip flexors (T2 transition), calves/Achilles (run loading), thoracic spine (5-6h aero at Roth), lower back stabilisers</div>
+
+<div class="mr">
+<div class="mt">Morning Routine - 10-12 min (Every single day, no exceptions)</div>
+<div class="mi"><div class="mn">1</div><div class="minfo"><h4>90/90 Hip Rotations</h4><p>Front shin + back shin on floor. Lean into front hip, hold 30s, rotate to back 30s. Resets hip rotation pattern countered by aero position.</p><a class="vlink" href="https://www.youtube.com/watch?v=f_7qIPxw6nE" target="_blank">Watch Demo</a></div><div class="mdur">60s/side</div></div>
+<div class="mi"><div class="mn">2</div><div class="minfo"><h4>Deep Hip Flexor Lunge (Kneeling)</h4><p>Back knee down, drive hips forward, tuck pelvis slightly. Reverses 90+ min cycling hip flexor shortening. Feel it in the front of the back hip.</p><a class="vlink" href="https://www.youtube.com/watch?v=iZ1eZBY4fwM" target="_blank">Watch Demo</a></div><div class="mdur">45s/side</div></div>
+<div class="mi"><div class="mn">3</div><div class="minfo"><h4>Thoracic Cat-Cow + Thread-the-Needle</h4><p>5 cat-cows then thread-the-needle rotation each side. Unlocks T-spine compressed in aero. Essential for post-bike run posture and shoulder health.</p><a class="vlink" href="https://www.youtube.com/watch?v=cU87KDJBUyM" target="_blank">Watch Demo</a></div><div class="mdur">90s total</div></div>
+<div class="mi"><div class="mn">4</div><div class="minfo"><h4>Two-Position Calf Stretch</h4><p>Straight leg against wall 30s (gastrocnemius). Then bent knee 30s (soleus + Achilles). Critical daily habit for calf weakness and Achilles health.</p><a class="vlink" href="https://www.youtube.com/watch?v=gwLzBJYoWlI" target="_blank">Watch Demo</a></div><div class="mdur">2 min</div></div>
+<div class="mi"><div class="mn">5</div><div class="minfo"><h4>Pigeon Pose or Figure-4 on Back</h4><p>Deep glute + piriformis stretch. Prevents sciatic irritation and IT band issues at high bike volume. Figure-4 on back is safe option if tight.</p><a class="vlink" href="https://www.youtube.com/watch?v=wePPX_zzYKY" target="_blank">Watch Demo</a></div><div class="mdur">60s/side</div></div>
+<div class="mi"><div class="mn">6</div><div class="minfo"><h4>Ankle Circles + Wall Dorsiflexion</h4><p>10 circles each direction + wall dorsiflexion stretch. Ankle mobility directly affects run cadence progression toward 175-180 SPM target.</p><a class="vlink" href="https://www.youtube.com/watch?v=jGT_NmaQWo4" target="_blank">Watch Demo</a></div><div class="mdur">90s</div></div>
+</div>
+
+<div class="mr">
+<div class="mt">Monday Recovery Routine - 25-30 min (Rest day, every Monday)</div>
+<div class="mi"><div class="mn">1</div><div class="minfo"><h4>Foam Roll: IT Band, Quads, Glutes, Upper Back</h4><p>Slow rolling, 30s per segment. Pause on tender spots 10 sec. Do not roll directly on lower back or knee joints.</p><a class="vlink" href="https://www.youtube.com/watch?v=ge2lv6MaIEg" target="_blank">Watch Demo</a></div><div class="mdur">8 min</div></div>
+<div class="mi"><div class="mn">2</div><div class="minfo"><h4>Supine Hamstring + Piriformis Complex</h4><p>Leg raise with band in 3 positions: straight, crossbody, lateral. Cross-body piriformis stretch. Full posterior chain lengthening after long ride week.</p><a class="vlink" href="https://www.youtube.com/watch?v=qHkctpiIQJw" target="_blank">Watch Demo</a></div><div class="mdur">5 min</div></div>
+<div class="mi"><div class="mn">3</div><div class="minfo"><h4>Extended 90/90 Hip Sequence</h4><p>Full 90/90 with forward fold + side lean in each position. Hip mobility is No.1 T2 transition gap identified in your race data. Extended version of daily routine.</p><a class="vlink" href="https://www.youtube.com/watch?v=VYvMMw8z3rE" target="_blank">Watch Demo</a></div><div class="mdur">5 min</div></div>
+<div class="mi"><div class="mn">4</div><div class="minfo"><h4>Thoracic Extension over Foam Roll</h4><p>Foam roll perpendicular across mid-back. Extend back over roll at each T-spine segment from T4 to T10. Reverses 5-6 hr aero compression.</p><a class="vlink" href="https://www.youtube.com/watch?v=cU87KDJBUyM" target="_blank">Watch Demo</a></div><div class="mdur">3 min</div></div>
+<div class="mi"><div class="mn">5</div><div class="minfo"><h4>Child's Pose with Side Reach + Lower Back Decompression</h4><p>Child's pose, reach one arm under body, hold 30s each. Walk hands side to side. Supine knees-to-chest rock 20 reps. Full lower back release.</p><a class="vlink" href="https://www.youtube.com/watch?v=wePPX_zzYKY" target="_blank">Watch Demo</a></div><div class="mdur">4 min</div></div>
+<div class="mi"><div class="mn">6</div><div class="minfo"><h4>Dynamic Leg Swings + Hip Circles</h4><p>Front-back x15, lateral x15, hip circles x10 each direction. Transition between recovery and pre-training activation state.</p><a class="vlink" href="https://www.youtube.com/watch?v=f_7qIPxw6nE" target="_blank">Watch Demo</a></div><div class="mdur">3 min</div></div>
+</div>
+
+<div class="mr">
+<div class="mt">Pre-Run Activation - 12 min (Before every run, mandatory for bricks)</div>
+<div class="mi"><div class="mn">0</div><div class="minfo"><h4>Left Single-Leg Balance Hold</h4><p>Stand on LEFT foot only, slight knee bend, 10 sec x5. Garmin GCT data: right foot dominates 52-53% of ground contact. This is the root asymmetry causing uneven stride. Feel the left glute engage throughout. Progress to eyes closed by Week 3.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">5x10s</div></div>
+<div class="mi"><div class="mn">1b</div><div class="minfo"><h4>Forward Lean Wall Drill</h4><p>Stand 1m from wall, fall forward until hands touch wall — feel the lean from ankles, not waist. Hold 5 sec. 5 reps. Fixes 9.5% vertical ratio seen in Garmin data at easy paces (target ≤8%). Do before every easy run especially.</p></div><div class="mdur">45s</div></div>
+<div class="mi"><div class="mn">1</div><div class="minfo"><h4>High Knees</h4><p>Cadence activation, hip flexor prime. Aim for 180 steps per min. Exaggerate arm swing.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">2x20m</div></div>
+<div class="mi"><div class="mn">2</div><div class="minfo"><h4>A-Skips</h4><p>Foot strike under hip, active dorsiflexion pattern. Fundamental drill for 175 SPM cadence target.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">2x20m</div></div>
+<div class="mi"><div class="mn">3</div><div class="minfo"><h4>B-Skips</h4><p>Hamstring activation + paw-back ground contact mechanics. Teaches leg to pull back not push down.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">2x20m</div></div>
+<div class="mi"><div class="mn">4</div><div class="minfo"><h4>Butt Kicks</h4><p>Hamstring flexibility + knee lift pattern. Heel to glute, upright posture, quick off ground.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">2x20m</div></div>
+<div class="mi"><div class="mn">5</div><div class="minfo"><h4>Strides at 5km effort</h4><p>4x20 sec at 4:30-4:45/km with full recovery walk back. Neuromuscular prime before tempo or threshold session.</p><a class="vlink" href="https://www.youtube.com/watch?v=U0I8sw4_LCg" target="_blank">Watch Demo</a></div><div class="mdur">4x20 sec</div></div>
+</div>
+
+<div class="mr">
+<div class="mt">Shoulder Health Protocol (3x per week - before swim or gym)</div>
+<div class="mi"><div class="mn">1</div><div class="minfo"><h4>Band External Rotation</h4><p>Elbow at 90 degrees, rotate outward against band. Light resistance. 15 slow reps.</p><a class="vlink" href="https://www.youtube.com/watch?v=gKF8MxsJkb0" target="_blank">Watch Demo</a></div><div class="mdur">3x15</div></div>
+<div class="mi"><div class="mn">2</div><div class="minfo"><h4>Band Internal Rotation</h4><p>Elbow at 90 degrees, rotate inward against band. Light resistance. Same speed.</p><a class="vlink" href="https://www.youtube.com/watch?v=gKF8MxsJkb0" target="_blank">Watch Demo</a></div><div class="mdur">3x15</div></div>
+<div class="mi"><div class="mn">3</div><div class="minfo"><h4>Diagonal Band Pull</h4><p>Low to high diagonal - mimics swim catch. Initiates from lat, not shoulder. Key for swim power without shoulder strain.</p><a class="vlink" href="https://www.youtube.com/watch?v=0Po47vvj9g4" target="_blank">Watch Demo</a></div><div class="mdur">3x15</div></div>
+<div class="mi"><div class="mn">4</div><div class="minfo"><h4>Sleeper Stretch</h4><p>Lie on side, lower arm bent at 90, use upper hand to gently press wrist toward floor. Hold 30s. Posterior capsule stretch - most important for shoulder history.</p><a class="vlink" href="https://www.youtube.com/watch?v=utngl3-cY2c" target="_blank">Watch Demo</a></div><div class="mdur">30s/side</div></div>
+</div>
+</div>
+<div id="pg4" class="pg">
+<div class="al g">Season bests: 5K 22:20 (4:28/km) Mar 5 · 10K 47:23 (4:44/km) Mar 28 · HM 5:16/km Jan 31. VO₂max 48 ml/kg/min (Excellent, Top 10% M50–59). Garmin LT: 168 bpm / 4:46/km. FTP 190–195W (race-derived). 🎂 Turns 60 June 2026 → M60–64 age group at Roth.</div>
+
+<div class="sh">Run Training Zones</div>
+<div class="pz" style="border-color:#4f8ef7"><div class="pzh"><div class="pzn">Zone 1-2 - Easy / Long Run</div><div class="pzp" style="color:#4f8ef7">6:30-7:00/km</div></div><div class="pzd">HR below 145 - Fully conversational - All Wednesday easy runs, Sunday long runs, Monday recovery jogs</div></div>
+<div class="pz" style="border-color:#f7d44f"><div class="pzh"><div class="pzn">Zone 3 - St. Polten Race Pace</div><div class="pzp" style="color:#f7d44f">5:10-5:28/km</div></div><div class="pzd">HR 150-162 - Comfortably hard - can speak in short phrases - Saturday brick race pace, mid-long run surges - Vichy best 5:28, Riyadh HM best 5:16</div></div>
+<div class="pz" style="border-color:#c07af7"><div class="pzh"><div class="pzn">Zone 3b - Roth Race Pace</div><div class="pzp" style="color:#c07af7">5:35-5:50/km</div></div><div class="pzd">HR 148-158 - Conservative but sustained - ROTH BUILD weeks 10-11 - must feel easy at km 10 or you will blow up at km 35</div></div>
+<div class="pz" style="border-color:#f7914f"><div class="pzh"><div class="pzn">Zone 4 - Threshold (Garmin LT confirmed)</div><div class="pzp" style="color:#f7914f">4:46-5:05/km</div></div><div class="pzd">HR 163-173 (LT HR=168 bpm) - 1-2 words only - Tuesday threshold intervals weeks 3-6 - Garmin LT pace: 4:46/km confirmed from 10K (4:44/km) and 5K (4:28/km) data</div></div>
+<div class="pz" style="border-color:#f74f7e"><div class="pzh"><div class="pzn">Zone 5 - VO2max</div><div class="pzp" style="color:#f74f7e">4:20-4:45/km</div></div><div class="pzd">HR above 173 - Max 5-6 min sustained - Sharpener sessions only (weeks 7, 12) - VO2max 48 ml/kg/min (Excellent, Top 10% M50-59). 5K race: 4:28/km at HR 168 = LT effort</div></div>
+
+<div class="sh">Swim Targets</div>
+<div class="card">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Z2 Aerobic Training</div><div style="font-size:15px;font-weight:800;color:#4f8ef7">2:25-2:35/100m</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Z3 Threshold</div><div style="font-size:15px;font-weight:800;color:#4ff79a">2:10-2:20/100m</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Race Target</div><div style="font-size:15px;font-weight:800;color:#4f8ef7">2:15/100m</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Stroke Rate / SWOLF</div><div style="font-size:15px;font-weight:800;color:#f7914f">60-65 SPM / ≤36</div></div>
+</div>
+<div style="font-size:10px;color:#9ba3c0;line-height:1.9">Vichy Aug 24: 2:47/100m &rarr; Doha Dec 13: 2:27/100m &rarr; Muscat Feb 14: 2:22/100m<br><strong style="color:#4ff79a">Trend: -8 sec/100m per race. SWOLF current 38-42, target ≤36. Stroke rate current 54-58 SPM, target 60-65 SPM</strong><br>Stroke rate history: 54-58 SPM. Target 60-65 SPM from Wk 2.</div>
+</div>
+
+<div class="sh">Bike Power Zones (FTP 190-195W)</div>
+<div class="card">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Z2 Base / Recovery</div><div style="font-size:14px;font-weight:800;color:#4f8ef7">140-160W NP</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Sweet Spot Training</div><div style="font-size:14px;font-weight:800;color:#4ff79a">165-182W NP</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">St. Polten Race</div><div style="font-size:14px;font-weight:800;color:#f7914f">167-177W NP</div><div style="font-size:9px;color:#6b7399">IF 0.87-0.92</div></div>
+  <div><div style="font-size:9px;text-transform:uppercase;color:#6b7399">Roth Race</div><div style="font-size:14px;font-weight:800;color:#f74f7e">160-170W NP</div><div style="font-size:9px;color:#6b7399">IF 0.83-0.89 - protect marathon</div></div>
+</div>
+</div>
+
+<div class="sh">Race Execution Plans</div>
+<div class="card">
+<div class="ct"><span class="cd" style="background:#4f8ef7"></span>St. Polten 70.3 - May 30</div>
+<div class="ctext">
+<strong style="color:#9ba3c0">SWIM 1.9km target:</strong> 42-44 min &bull; Start controlled, do not sprint first 200m<br>
+<strong style="color:#9ba3c0">BIKE 90km target:</strong> 2:40-2:50 &bull; 167-177W NP &bull; Fuel every 20-25 min<br>
+<strong style="color:#f7914f">T2 RESET:</strong> Short steps, high cadence, activate glutes before pushing pace<br>
+<strong style="color:#9ba3c0">RUN Km 1-3:</strong> 5:25-5:40/km (hold back - transition fatigue)<br>
+<strong style="color:#9ba3c0">RUN Km 4-16:</strong> 5:10-5:28/km target &bull; cadence 175-178 SPM from first stride<br>
+<strong style="color:#9ba3c0">RUN Km 17-21:</strong> Push to 5:05-5:15 if well-fuelled<br>
+<strong style="color:#4ff79a">FUEL:</strong> Gel every 25 min &bull; 50-60g carbs/hr &bull; Never skip an aid station
+</div>
+</div>
+<div class="card">
+<div class="ct"><span class="cd" style="background:#f7914f"></span>Challenge Roth Full IM - July 5</div>
+<div class="ctext">
+<strong style="color:#9ba3c0">SWIM 3.8km target:</strong> 52-56 min &bull; 2:18-2:22/100m &bull; stroke rate 60-62 SPM<br>
+<strong style="color:#9ba3c0">BIKE 180km target:</strong> 5:00-5:20 &bull; 160-170W NP &bull; Never exceed 175W sustained<br>
+<strong style="color:#9ba3c0">FUEL ON BIKE:</strong> Every 25 min &bull; 70-80g carbs/hr &bull; salt tablet every 45 min<br>
+<strong style="color:#f7914f">T2 RESET:</strong> Calm. Walk/jog first 200m. Reset posture. Activate glutes.<br>
+<strong style="color:#9ba3c0">MARATHON Km 1-10:</strong> 6:20-6:40/km (DISCIPLINE - run slower than it feels)<br>
+<strong style="color:#9ba3c0">MARATHON Km 10-30:</strong> 6:00-6:20/km settled pace<br>
+<strong style="color:#9ba3c0">MARATHON Km 30-42:</strong> Give everything you have left<br>
+<strong style="color:#4ff79a">FUEL ON RUN:</strong> Every single aid station &bull; Never miss a gel<br>
+<strong style="color:#f74f7e">WARNING:</strong> Do NOT run Km 1-10 at St. Polten pace. This destroys Km 30-42.
+</div>
+</div>
+
+<div class="sh">Form Cues (Every Run)</div>
+<div class="card">
+<div class="ctext">
+<strong style="color:#4f8ef7">Cadence:</strong> 175-178 SPM target &bull; count 15 sec = 44 steps right foot &bull; use Garmin cadence alert 175 SPM at ALL effort levels (your cadence drops to 165-172 at threshold — resist this)<br>
+<strong style="color:#4f8ef7">Posture:</strong> Tall, neutral spine, shoulders down and back &bull; imagine string pulling crown of head up<br>
+<strong style="color:#4f8ef7">Foot strike:</strong> Land under hips, not in front &bull; midfoot contact, never heel strike<br>
+<strong style="color:#4f8ef7">Arms:</strong> 90 degree bend &bull; drive elbows back, not across body &bull; hands relaxed (hold a crisp)<br>
+<strong style="color:#4f8ef7">Breathing:</strong> 3-step inhale, 2-step exhale at Z2 &bull; 2-2 at Z3 race pace<br><strong style="color:#f74f7e">GCT Balance:</strong> Right foot 52-53% contact (Garmin). Fix: actively push off LEFT foot, left hip drives forward. Recheck on every brick and long run.
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
